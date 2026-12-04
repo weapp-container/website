@@ -65,7 +65,7 @@ export async function verifyToolchain(directory,lockPath=directory+'.lock.json')
 async function transformTools(){
   const require=createRequire(import.meta.url),terser=await import('terser'),obfuscator=await import('javascript-obfuscator')
   const versions={terser:JSON.parse(await readFile(require.resolve('terser/package.json'),'utf8')).version,obfuscator:JSON.parse(await readFile(require.resolve('javascript-obfuscator/package.json'),'utf8')).version}
-  requireValue(versions.terser==='5.44.1'&&versions.obfuscator==='5.10.0','Exact reviewed Terser/obfuscator versions are required')
+  requireValue(versions.terser==='5.51.4'&&versions.obfuscator==='5.11.0','Exact reviewed Terser/obfuscator versions are required')
   return {minify:terser.minify,obfuscate:obfuscator.default.obfuscate,versions}
 }
 export async function transformJavaScript(source,tools){

@@ -80,8 +80,8 @@
     },
     "transform": {
       "tool": "sharp",
-      "version": "0.34.5",
-      "libvips": "8.17.3",
+      "version": "0.35.6",
+      "libvips": "8.18.8",
       "resize": {
         "width": 840,
         "height": 480,
@@ -110,8 +110,8 @@
     },
     "transform": {
       "tool": "sharp",
-      "version": "0.34.5",
-      "libvips": "8.17.3",
+      "version": "0.35.6",
+      "libvips": "8.18.8",
       "resize": {
         "width": 640,
         "height": 600,

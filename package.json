@@ -32,26 +32,26 @@
     "docs:check": "node tools/documentation/check.mjs && node tools/documentation/check-content.mjs"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "7.3.8",
-    "@astrojs/react": "7.1.2",
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/react": "7.1.9",
     "@base-ui/react": "1.9.0",
     "@phosphor-icons/react": "2.1.10",
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3",
-    "acorn": "8.15.0",
-    "es-module-lexer": "3.0.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "acorn": "8.19.0",
+    "es-module-lexer": "3.0.5",
     "fontkit": "2.0.4",
-    "javascript-obfuscator": "5.10.0",
+    "javascript-obfuscator": "5.11.0",
     "parse5": "8.1.1",
-    "playwright": "1.56.1",
-    "sharp": "0.34.5",
-    "terser": "5.44.1",
+    "playwright": "1.65.2",
+    "sharp": "0.35.6",
+    "terser": "5.51.4",
     "typescript": "5.9.3",
-    "wrangler": "4.151.0"
+    "wrangler": "4.170.0"
   }
 }

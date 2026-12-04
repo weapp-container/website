@@ -711,7 +711,7 @@
               },
               "provenance": {
                 "descriptor": "Pixel 7",
-                "descriptorVersion": "1.56.1",
+                "descriptorVersion": "1.65.2",
                 "descriptorScreen": {
                   "width": 412,
                   "height": 915
@@ -760,7 +760,7 @@
               },
               "provenance": {
                 "descriptor": "Pixel 7 landscape",
-                "descriptorVersion": "1.56.1",
+                "descriptorVersion": "1.65.2",
                 "descriptorScreen": {
                   "width": 915,
                   "height": 412
@@ -787,7 +787,7 @@
           "source": {
             "status": "verified",
             "type": "playwright-browser-preview",
-            "descriptorVersion": "1.56.1",
+            "descriptorVersion": "1.65.2",
             "scope": "Browser preview viewport only; Android native geometry is not sampled",
             "descriptors": [
               "Pixel 7",

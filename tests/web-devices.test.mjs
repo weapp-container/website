@@ -32,7 +32,7 @@ test('the shipped registry is complete and Duo defaults to its observed open nat
   assert.equal(inverted.metrics.safeArea.top,34); // fixed space is not current screen space
   const pixel=DEVICE_REGISTRY.devices.find(device=>device.id==='pixel-7');
   assert.equal(pixel.displays[0].source.type,'playwright-browser-preview');
-  assert.equal(pixel.displays[0].source.descriptorVersion,'1.56.1');
+  assert.equal(pixel.displays[0].source.descriptorVersion,'1.65.2');
 });
 
 test('both languages document every shipped display, rotation and density',async () => {
@@ -64,7 +64,7 @@ test('both languages document every shipped display, rotation and density',async
 test('both Pixel browser previews match the installed portrait and landscape descriptors without axis inference',async () => {
   const version=JSON.parse(await readFile(new URL(import.meta.resolve('playwright/package.json')),'utf8')).version;
   const display=DEVICE_REGISTRY.devices.find(device=>device.id==='pixel-7').displays[0];
-  assert.equal(version,'1.56.1');assert.equal(display.source.descriptorVersion,version);
+  assert.equal(version,'1.65.2');assert.equal(display.source.descriptorVersion,version);
   assert.deepEqual(display.source.descriptors,['Pixel 7','Pixel 7 landscape']);
   for(const [rotation,name] of [[0,'Pixel 7'],[90,'Pixel 7 landscape']]){
     const descriptor=browserDevices[name],measurement=display.measurements[String(rotation)];

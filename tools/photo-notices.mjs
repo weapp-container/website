@@ -9,7 +9,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const recipes=[{name:'shop-editorial',input:'mug',width:840,height:480},{name:'coffee-editorial',input:'coffee',width:640,height:600}];
 export async function photoNotices(){
-  assert.equal(sharp.versions.sharp,'0.34.5');assert.equal(sharp.versions.vips,'8.17.3');
+  assert.equal(sharp.versions.sharp,'0.35.6');assert.equal(sharp.versions.vips,'8.18.8');
   const sources=JSON.parse(await readFile(resolve(root,'miniapp/assets/SOURCES.json'),'utf8')),records=[];
   for(const source of sources){const bytes=await readFile(resolve(root,source.path));assert.equal(bytes.length,source.bytes);records.push({...source,sha256:sha(bytes)});}
   for(const recipe of recipes){
