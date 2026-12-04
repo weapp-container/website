@@ -6,7 +6,7 @@ summary: "Weapp Container。来自 weapp-container/weapp-container 的版本化�
 route: "/docs/engineering/weapp-container/index/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "818acf76e2f61ae3be8f6dca03df280c27d8d792"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "README.md"
 ---
 
@@ -37,7 +37,7 @@ npm install -D @weapp-container/vite @weapp-container/vitest vite vitest weapp-v
 
 ### 厂商小程序定制
 
-用 CLI 创建可独立维护的品牌项目，修改首页、Logo 和颜色，在本地 Web Player 迭代，再导出 Android 和 iOS 都可加载的 portable pack。已有项目可从兼容性检查开始。 [厂商快速开始](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/docs/vendor-onboarding.md)
+用 CLI 创建可独立维护的品牌项目，修改首页、Logo 和颜色，在本地 Web Player 迭代，再导出 Android 和 iOS 都可加载的 portable pack。已有项目可从兼容性检查开始。 [厂商快速开始](https://github.com/weapp-container/weapp-container/blob/a302db022d47c83963bfe8aa5799bb6332a1c363/docs/vendor-onboarding.md)
 
 ## 仓库开发检查
 
@@ -52,7 +52,7 @@ pnpm api:inventory:verify
 
 Node 绑定只消费源码目录或已生成的 portable pack。编译器、宿主服务和外部网络由调用方自行选择和管理。
 
-普通小程序开发者可以从[小程序开发闭环](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/docs/mini-program-closed-loop.md)开始，按项目检查、编译、预览、场景测试和可审计发布的顺序接入。
+普通小程序开发者可以从[小程序开发闭环](https://github.com/weapp-container/weapp-container/blob/a302db022d47c83963bfe8aa5799bb6332a1c363/docs/mini-program-closed-loop.md)开始，按项目检查、编译、预览、场景测试和可审计发布的顺序接入。
 
 ## Native SDK 示例与发行状态
 
@@ -115,7 +115,7 @@ cargo run -p container-simulator --features quickjs-native -- \
   run --pack ./artifacts/game --snapshot ./artifacts/game/snapshot.json
 ```
 
-运行时提供 Canvas 2D 子集和 requestAnimationFrame。宿主通过平台无关的 `game.event` 提交规范化触摸、键盘、传感器、音频中断和内存告警事件。显示/隐藏沿用 `app.lifecycle`，viewport 更新会调整游戏 Canvas 并通知 `wx.onWindowResize`。事件载荷见 [game-event-v1.schema.json](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/schemas/game-event-v1.schema.json)。小游戏 API 仍按清单和宿主能力协商，官方 DevTools、GPU 与设备一致性尚未验证。
+运行时提供 Canvas 2D 子集和 requestAnimationFrame。宿主通过平台无关的 `game.event` 提交规范化触摸、键盘、传感器、音频中断和内存告警事件。显示/隐藏沿用 `app.lifecycle`，viewport 更新会调整游戏 Canvas 并通知 `wx.onWindowResize`。事件载荷见 [game-event-v1.schema.json](https://github.com/weapp-container/weapp-container/blob/a302db022d47c83963bfe8aa5799bb6332a1c363/schemas/game-event-v1.schema.json)。小游戏 API 仍按清单和宿主能力协商，官方 DevTools、GPU 与设备一致性尚未验证。
 
 ## 开源小程序示例
 
@@ -134,7 +134,7 @@ pnpm simulator:dev:smoke -- \
   --project examples/apps/community/miniprogram-demo-text
 ```
 
-另外两个样例将命令中的 `miniprogram-demo-text` 分别替换为 `ant-design-button` 和 `taro-blended`。样例列表、逐项命令和来源见 [`examples/apps/community/README.md`](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/examples/apps/community/README.md)。
+另外两个样例将命令中的 `miniprogram-demo-text` 分别替换为 `ant-design-button` 和 `taro-blended`。样例列表、逐项命令和来源见 [`examples/apps/community/README.md`](https://github.com/weapp-container/weapp-container/blob/a302db022d47c83963bfe8aa5799bb6332a1c363/examples/apps/community/README.md)。
 
 在浏览器中保持模拟器运行：
 
@@ -145,4 +145,4 @@ cargo run -p container-simulator --features quickjs-native -- \
 
 ## 许可证
 
-Apache-2.0。请阅读 [NOTICE](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/NOTICE) 和 [SECURITY.md](/docs/engineering/weapp-container/security/)。
+Apache-2.0。请阅读 [NOTICE](https://github.com/weapp-container/weapp-container/blob/a302db022d47c83963bfe8aa5799bb6332a1c363/NOTICE) 和 [SECURITY.md](/docs/engineering/weapp-container/security/)。

@@ -6,7 +6,7 @@ summary: "参与开发。来自 weapp-container/website 的版本化工程说明
 route: "/docs/engineering/website/contributing/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7755b3d17efc5b6b4562764999af24994c835e62"
+sourceCommit: "a06a15a7aa9b4e62fd374d5608db7023364a2a57"
 sourcePath: "CONTRIBUTING.md"
 ---
 

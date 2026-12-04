@@ -6,7 +6,7 @@ summary: "Contributing to Weapp Container. Versioned engineering reference from 
 route: "/docs/engineering/organization/contributing/"
 locale: "en"
 sourceRepository: "weapp-container/.github"
-sourceCommit: "f074bbba1f71465329b934c7d09e02b06419e3bf"
+sourceCommit: "dbf157301b4be84a8da33e5e4081edf1af7b9052"
 sourcePath: "CONTRIBUTING.en.md"
 ---
 

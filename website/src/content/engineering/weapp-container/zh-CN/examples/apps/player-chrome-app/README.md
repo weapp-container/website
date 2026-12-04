@@ -6,7 +6,7 @@ summary: "Dev Player chrome 修复工具。来自 weapp-container/weapp-containe
 route: "/docs/engineering/weapp-container/examples/apps/player-chrome-app/index/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "818acf76e2f61ae3be8f6dca03df280c27d8d792"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "examples/apps/player-chrome-app/README.md"
 ---
 

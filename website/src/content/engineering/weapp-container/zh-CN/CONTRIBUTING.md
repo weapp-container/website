@@ -6,7 +6,7 @@ summary: "参与贡献。来自 weapp-container/weapp-container 的版本化工�
 route: "/docs/engineering/weapp-container/contributing/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "818acf76e2f61ae3be8f6dca03df280c27d8d792"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "CONTRIBUTING.md"
 ---
 
@@ -18,7 +18,7 @@ sourcePath: "CONTRIBUTING.md"
 
 请先阅读根目录 README、架构和对应模块说明。使用 Node.js 24.x、pnpm 10.15.1 和 Rust stable，递归初始化固定 submodule，运行 `pnpm install --frozen-lockfile`。
 
-修改大文件前请阅读 [源码规模与模块拆分规范](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/docs/engineering/source-size-policy.md)。生产源码达到 800 行会产生 warning，超过 1200 行会阻止 CI 通过。拆分应按职责边界进行，并保持公开 API、序列化契约和生命周期语义兼容。
+修改大文件前请阅读 [源码规模与模块拆分规范](https://github.com/weapp-container/weapp-container/blob/a302db022d47c83963bfe8aa5799bb6332a1c363/docs/engineering/source-size-policy.md)。生产源码达到 800 行会产生 warning，超过 1200 行会阻止 CI 通过。拆分应按职责边界进行，并保持公开 API、序列化契约和生命周期语义兼容。
 
 从 `main` 建立短期功能或修复分支，例如 `feat/<topic>` 或 `fix/<topic>`。PR 说明触发方式、根因、行为变化和验证结果。SDK 改动先提交独立仓库，再更新主仓库指针。不要提交缓存、签名材料、运行库归档和设备个人数据。
 

@@ -6,7 +6,7 @@ summary: "Kotlin 宿主。来自 weapp-container/website 的版本化工程说�
 route: "/docs/engineering/website/hosts/native-android/index/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7755b3d17efc5b6b4562764999af24994c835e62"
+sourceCommit: "a06a15a7aa9b4e62fd374d5608db7023364a2a57"
 sourcePath: "hosts/native-android/README.md"
 ---
 

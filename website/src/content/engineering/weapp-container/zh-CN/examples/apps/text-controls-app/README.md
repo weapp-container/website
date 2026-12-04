@@ -6,7 +6,7 @@ summary: "DOM 文本编辑开发示例。来自 weapp-container/weapp-container 
 route: "/docs/engineering/weapp-container/examples/apps/text-controls-app/index/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "818acf76e2f61ae3be8f6dca03df280c27d8d792"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "examples/apps/text-controls-app/README.md"
 ---
 
