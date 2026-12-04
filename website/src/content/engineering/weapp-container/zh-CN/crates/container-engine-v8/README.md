@@ -6,7 +6,7 @@ summary: "container-engine-v8。来自 weapp-container/weapp-container 的版本
 route: "/docs/engineering/weapp-container/crates/container-engine-v8/index/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "crates/container-engine-v8/README.md"
 ---
 

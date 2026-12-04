@@ -6,7 +6,7 @@ summary: "Weapp Container。来自 weapp-container/weapp-container 的版本化�
 route: "/docs/engineering/weapp-container/index/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "README.md"
 ---
 
@@ -24,6 +24,21 @@ sourcePath: "README.md"
 
 在应用中集成时，从对应平台的公开 SDK 包或发行归档开始，见下方[SDK 发行状态](/docs/engineering/weapp-container/docs/public-sdk-release/)。
 
+### Node 测试集成
+
+Node 测试绑定可以直接从 npm 安装。支持 Node `22.23.4+` 和 `24.22.1+`，npm 会自动选择当前平台的 QuickJS runtime，不需要 Rust。
+
+```sh
+npm install @weapp-container/node
+npm install -D @weapp-container/vite @weapp-container/vitest vite vitest weapp-vite
+```
+
+在 `vite.config.ts` 或 `vitest.config.ts` 中同时配置 `weapp()` 和 `weappContainer()`。测试文件从 `@weapp-container/vitest` 导入 `test` 与 `expect`。完整 API 和生命周期约束见 [`packages/node/README.md`](/docs/engineering/weapp-container/packages/node/index/) 与 [`packages/vitest/README.md`](/docs/engineering/weapp-container/packages/vitest/index/)。
+
+### 厂商小程序定制
+
+用 CLI 创建可独立维护的品牌项目，修改首页、Logo 和颜色，在本地 Web Player 迭代，再导出 Android 和 iOS 都可加载的 portable pack。已有项目可从兼容性检查开始。 [厂商快速开始](https://github.com/weapp-container/weapp-container/blob/a302db022d47c83963bfe8aa5799bb6332a1c363/docs/vendor-onboarding.md)
+
 ## 仓库开发检查
 
 下面的命令面向维护和贡献者，不是普通应用的安装或预览步骤。
@@ -37,9 +52,11 @@ pnpm api:inventory:verify
 
 Node 绑定只消费源码目录或已生成的 portable pack。编译器、宿主服务和外部网络由调用方自行选择和管理。
 
+普通小程序开发者可以从[小程序开发闭环](https://github.com/weapp-container/weapp-container/blob/a302db022d47c83963bfe8aa5799bb6332a1c363/docs/mini-program-closed-loop.md)开始，按项目检查、编译、预览、场景测试和可审计发布的顺序接入。
+
 ## Native SDK 示例与发行状态
 
-Android、iOS、React Native、Flutter 与 Desktop 的 reference consumer 位于 `sdk/` 子模块中，包含 pack 加载、会话、视图、消息、导航、存储和生命周期用法。公开注册源当前提供 `0.1.0-preview.7.1` 预览包，尚无稳定版本。各平台的普通安装方式、限制和示例运行步骤见[SDK 发行状态](/docs/engineering/weapp-container/docs/public-sdk-release/)及各 SDK README。[源码构建指南](/docs/engineering/weapp-container/docs/sdk-source-build/)只适用于维护 SDK 或重建发行物。
+Android、iOS、React Native、Flutter 与 Desktop 的 reference consumer 位于 `sdk/` 子模块中，包含 pack 加载、会话、视图、消息、导航、存储和生命周期用法。公开注册源上的原生 SDK 仍是 `0.1.0-preview.7.1` 预览包；DevTools 与核心运行库也没有稳定版。`@weapp-container` 下另有非 prerelease 的工具链包，它们是工具链发行，稳定产品发行仍未发布。各平台的普通安装方式、限制和示例运行步骤见[SDK 发行状态](/docs/engineering/weapp-container/docs/public-sdk-release/)及各 SDK README。[源码构建指南](/docs/engineering/weapp-container/docs/sdk-source-build/)只适用于维护 SDK 或重建发行物。
 
 - [Android 示例应用](/docs/engineering/sdk-android/consumer/index/)
 - [iOS UIKit 示例应用](/docs/engineering/sdk-ios/examples/consumer/index/)
@@ -53,6 +70,14 @@ Android、iOS、React Native、Flutter 与 Desktop 的 reference consumer 位于
 桌面 DevTools 安装包包含固定版本的 Node.js、weapp-vite 编译器、manifest packer 和模拟器。安装后选择项目目录，工具会先检查 `project.config.json`、源 `app.json`、编译器兼容矩阵和项目依赖，再启动 Web Player 或 Desktop Player。当前生产样本为 `examples/apps/community/miniprogram-demo-text`、`ant-design-button`、`taro-blended` 和 `examples/apps/shop-demo`。
 
 发行包中的 `weapp-devtools.json` 记录源码、编译器、Node、兼容矩阵和文件哈希。稳定版使用签名更新清单，macOS 安装包使用 Developer ID 签名并完成公证，Windows MSI 使用 Authenticode 签名。缺少稳定版签名材料时发布工作流会在发布前失败。预览版不会自动参与稳定更新。发行签名、平台安装和官方工具证据按平台单独记录，不能由本地 headless 检查替代。
+
+维护者可以用仓库自带的最小项目验证 launcher、项目预检、Web Player 首屏与交互、WXSS 原位重载、JS 重启、构建失败保留和恢复：
+
+```sh
+pnpm devtools:loop:smoke
+```
+
+报告默认写入 `~/.codex/private-validation/weapp-container/devtools-loop/report.json`。可以用 `--project <dir>` 对其他受支持项目执行预检、启动和首屏检查，完整热重载回归仍使用仓库最小项目。该检查使用本机构建的 simulator 和 headless Chromium，只验证本地 Web 开发链路。官方微信开发者工具基线和真实设备仍需分别通过对应门禁。
 
 ### 未签名预览版启动
 
@@ -90,7 +115,7 @@ cargo run -p container-simulator --features quickjs-native -- \
   run --pack ./artifacts/game --snapshot ./artifacts/game/snapshot.json
 ```
 
-运行时提供 Canvas 2D 子集和 requestAnimationFrame。宿主通过平台无关的 `game.event` 提交规范化触摸、键盘、传感器、音频中断和内存告警事件。显示/隐藏沿用 `app.lifecycle`，viewport 更新会调整游戏 Canvas 并通知 `wx.onWindowResize`。事件载荷见 [game-event-v1.schema.json](https://github.com/weapp-container/weapp-container/blob/f4dab7049ac27a57ca67e1a17c32abf61f1a7266/schemas/game-event-v1.schema.json)。小游戏 API 仍按清单和宿主能力协商，官方 DevTools、GPU 与设备一致性尚未验证。
+运行时提供 Canvas 2D 子集和 requestAnimationFrame。宿主通过平台无关的 `game.event` 提交规范化触摸、键盘、传感器、音频中断和内存告警事件。显示/隐藏沿用 `app.lifecycle`，viewport 更新会调整游戏 Canvas 并通知 `wx.onWindowResize`。事件载荷见 [game-event-v1.schema.json](https://github.com/weapp-container/weapp-container/blob/a302db022d47c83963bfe8aa5799bb6332a1c363/schemas/game-event-v1.schema.json)。小游戏 API 仍按清单和宿主能力协商，官方 DevTools、GPU 与设备一致性尚未验证。
 
 ## 开源小程序示例
 
@@ -109,7 +134,7 @@ pnpm simulator:dev:smoke -- \
   --project examples/apps/community/miniprogram-demo-text
 ```
 
-另外两个样例将命令中的 `miniprogram-demo-text` 分别替换为 `ant-design-button` 和 `taro-blended`。样例列表、逐项命令和来源见 [`examples/apps/community/README.md`](https://github.com/weapp-container/weapp-container/blob/f4dab7049ac27a57ca67e1a17c32abf61f1a7266/examples/apps/community/README.md)。
+另外两个样例将命令中的 `miniprogram-demo-text` 分别替换为 `ant-design-button` 和 `taro-blended`。样例列表、逐项命令和来源见 [`examples/apps/community/README.md`](https://github.com/weapp-container/weapp-container/blob/a302db022d47c83963bfe8aa5799bb6332a1c363/examples/apps/community/README.md)。
 
 在浏览器中保持模拟器运行：
 
@@ -120,4 +145,4 @@ cargo run -p container-simulator --features quickjs-native -- \
 
 ## 许可证
 
-Apache-2.0。请阅读 [NOTICE](https://github.com/weapp-container/weapp-container/blob/f4dab7049ac27a57ca67e1a17c32abf61f1a7266/NOTICE) 和 [SECURITY.md](/docs/engineering/weapp-container/security/)。
+Apache-2.0。请阅读 [NOTICE](https://github.com/weapp-container/weapp-container/blob/a302db022d47c83963bfe8aa5799bb6332a1c363/NOTICE) 和 [SECURITY.md](/docs/engineering/weapp-container/security/)。

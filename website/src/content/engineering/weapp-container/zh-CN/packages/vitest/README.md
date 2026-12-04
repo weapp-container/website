@@ -6,7 +6,7 @@ summary: "@weapp-container/vitest。来自 weapp-container/weapp-container 的�
 route: "/docs/engineering/weapp-container/packages/vitest/index/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "packages/vitest/README.md"
 ---
 
@@ -14,7 +14,19 @@ sourcePath: "packages/vitest/README.md"
 
 **简体中文** · [English](/en/docs/engineering/weapp-container/packages/vitest/index/)
 
-Vitest 配置插件负责每个 project 的不可变 pack 代际。请显式提供 artifact 工厂，编译器由调用方管理；fixture 为每个测试创建独立的 QuickJS 子进程。
+Vitest fixture 为每个测试创建独立的 QuickJS 子进程。普通项目应在 Vite 配置中使用 `@weapp-container/vite` 的 `weappContainer()`，由项目中的 `weapp-vite` 自动生成 artifact 代际：
+
+先安装 `@weapp-container/vite`、`@weapp-container/vitest`、`vite`、`vitest` 和项目需要的 `weapp-vite`。支持 Node `22.23.4+` 和 `24.22.1+`。
+
+```ts
+import { defineConfig } from 'vitest/config'
+import { weapp } from 'weapp-vite/vite'
+import { weappContainer } from '@weapp-container/vite'
+
+export default defineConfig({ plugins: [weapp(), weappContainer()] })
+```
+
+已有自定义编译器的项目可以使用下面的显式 artifact 工厂配置，编译器生命周期由调用方管理。
 
 ```ts
 // vitest.config.ts

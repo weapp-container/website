@@ -6,7 +6,7 @@ summary: "Web Presentation Equipment. Versioned engineering reference from weapp
 route: "/docs/engineering/website/docs/devices/"
 locale: "en"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7ba78e06526ee2a23b2024f2c0744edea6742b0c"
+sourceCommit: "a06a15a7aa9b4e62fd374d5608db7023364a2a57"
 sourcePath: "docs/devices.en.md"
 ---
 
@@ -18,7 +18,7 @@ sourcePath: "docs/devices.en.md"
 
 For the verification scope of this round of full-screen and `hostLayout` changes, see [Duo full-screen acceptance record](/en/docs/engineering/website/docs/duo-fullscreen-verification/). [candidate9 History](/en/docs/engineering/website/docs/duo-verification/) retains its original candidate status and conclusions.
 
-The equipment size is uniformly maintained at [`website/device-profiles.json`](https://github.com/weapp-container/website/blob/7ba78e06526ee2a23b2024f2c0744edea6742b0c/website/device-profiles.json). The official website and iframe consume the same registry; after staging verifies the geometric structure and verified tags in both directions, it writes the registry into the hash asset closure. The source field is used to trace independent measurements, staging does not re-run the UIKit witness or reconcile private original records. The URL only accepts `scene`, `device`, `display`, `rotation`, where `rotation` is `0` or `90`, and cannot specify any runtime library, pack or permissions.
+The equipment size is uniformly maintained at [`website/device-profiles.json`](https://github.com/weapp-container/website/blob/a06a15a7aa9b4e62fd374d5608db7023364a2a57/website/device-profiles.json). The official website and iframe consume the same registry; after staging verifies the geometric structure and verified tags in both directions, it writes the registry into the hash asset closure. The source field is used to trace independent measurements, staging does not re-run the UIKit witness or reconcile private original records. The URL only accepts `scene`, `device`, `display`, `rotation`, where `rotation` is `0` or `90`, and cannot specify any runtime library, pack or permissions.
 
 The default device is **the natural orientation of the unfolded iPhone Duo inner screen**: the entire screen after the actual Open operation is `951 × 669` pt, the direction is landscape, the safe content area is `867 × 635` pt, and the simulated DPR is `3`. The rotated inner screen is `669 × 951` pt and the safe content area is `669 × 835` pt. `0` here represents the real sampling starting attitude; it is not equal to a unified vertical screen, nor can it be derived by exchanging resolution axes.
 
@@ -44,7 +44,7 @@ Apple data was sampled on 2026-11-06, using an independent UIKit witness compile
 - `metricsSafeArea` is a six-field rectangle after converting the UIKit safe rectangle to `screen.fixedCoordinateSpace`; `screenFixed` records the dimensions of this coordinate space. It is passed into the runtime as `metrics.safeArea`, and the axis or mirror cannot be guessed according to the current horizontal and vertical screen.
 - For example, the top of the current content of Duo internal screen rotation 90 is `82`, and the top of the fixed coordinate safety rectangle is `34`. The two belong to different coordinate spaces and cannot be replaced by each other. The inset of `84` pt on the right side of Duo's current direction is also from actual measurement.
 
-Pixel 7 uses the installed Playwright **1.56.1** `Pixel 7` and `Pixel 7 landscape` two web content window presets, which do not sample the native Android safe zone. The two demonstration windows are `412 × 839` and `863 × 360`, and the horizontal screen is not the vertical screen size. Default screens `412 × 915` and `915 × 412` are only recorded in provenance in each direction; the demo treats the browser content window as a logical full screen, without imaginary status bar height or native insets. The interface is clearly labeled "Web Preview" and the test is directed against the installed version of the two descriptors.
+Pixel 7 uses the installed Playwright **1.65.2** `Pixel 7` and `Pixel 7 landscape` two web content window presets, which do not sample the native Android safe zone. The two demonstration windows are `412 × 839` and `863 × 360`, and the horizontal screen is not the vertical screen size. Default screens `412 × 915` and `915 × 412` are only recorded in provenance in each direction; the demo treats the browser content window as a logical full screen, without imaginary status bar height or native insets. The interface is clearly labeled "Web Preview" and the test is directed against the installed version of the two descriptors.
 
 These are simulator or browser preview records and cannot be used as proof of physical device installation, signature or physical device interaction verification. Real machine verification requires independent recording of device, system, build identity, and operating results.
 

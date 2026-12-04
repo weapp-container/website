@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),lockPath=resolve(root,'website/frontend-licenses.lock.json');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex'),json=value=>JSON.stringify(value,null,2)+'\n';
 const reviewed=[
-  ['astro'],['@astrojs/react'],['react'],['react-dom'],['scheduler','react-dom'],['@phosphor-icons/react'],['vite','astro'],['rolldown','astro'],
+  ['astro'],['@astrojs/react'],['@astrojs/react-renderer','@astrojs/react'],['react'],['react-dom'],['scheduler','react-dom'],['@phosphor-icons/react'],['vite','astro'],['rolldown','astro'],
   ['@base-ui/react'],['@base-ui/utils','@base-ui/react'],['@babel/runtime','@base-ui/react'],
   ['@floating-ui/react-dom','@base-ui/react'],['@floating-ui/dom','@floating-ui/react-dom'],['@floating-ui/core','@floating-ui/dom'],['@floating-ui/utils','@base-ui/react'],
   ['reselect','@base-ui/utils'],['use-sync-external-store','@base-ui/react'],

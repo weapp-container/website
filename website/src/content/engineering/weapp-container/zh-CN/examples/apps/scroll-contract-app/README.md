@@ -6,7 +6,7 @@ summary: "Weapp 容器滚动测试fixture。来自 weapp-container/weapp-contain
 route: "/docs/engineering/weapp-container/examples/apps/scroll-contract-app/index/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "examples/apps/scroll-contract-app/README.md"
 ---
 

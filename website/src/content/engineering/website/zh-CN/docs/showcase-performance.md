@@ -6,7 +6,7 @@ summary: "H5 演示交互性能与场景事务。来自 weapp-container/website 
 route: "/docs/engineering/website/docs/showcase-performance/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7ba78e06526ee2a23b2024f2c0744edea6742b0c"
+sourceCommit: "a06a15a7aa9b4e62fd374d5608db7023364a2a57"
 sourcePath: "docs/showcase-performance.md"
 ---
 

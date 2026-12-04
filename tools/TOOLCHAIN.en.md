@@ -39,8 +39,8 @@ node tools/build-miniapp.mjs --toolchain .runtime/tooling --out artifacts/miniap
 
 The normal build rejects an existing output and never edits miniapp sources.
 It verifies the external receipt pin and every toolchain file, stages a frozen
-native-format source snapshot, applies pinned Terser 5.44.1 and
-javascript-obfuscator 5.10.0 to each JS module, and invokes the formal packer.
+native-format source snapshot, applies pinned Terser 5.51.4 and
+javascript-obfuscator 5.11.0 to each JS module, and invokes the formal packer.
 Properties and globals are preserved; control-flow flattening, self-defending
 code, debugger defenses and source maps are disabled. The seed is fixed and
 recorded. This is obfuscation, not a claim that client code cannot be recovered.

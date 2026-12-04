@@ -6,7 +6,7 @@ summary: "和谐展示。来自 weapp-container/website 的版本化工程说明
 route: "/docs/engineering/website/hosts/harmony/index/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7ba78e06526ee2a23b2024f2c0744edea6742b0c"
+sourceCommit: "a06a15a7aa9b4e62fd374d5608db7023364a2a57"
 sourcePath: "hosts/harmony/README.md"
 ---
 

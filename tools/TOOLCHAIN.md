@@ -39,8 +39,8 @@ node tools/build-miniapp.mjs --toolchain .runtime/tooling --out artifacts/miniap
 
 正常构建会拒绝现有输出，并且从不编辑小型应用程序源。
 它验证外部收据引脚和每个工具链文件，上演冻结
-本机格式源快照，应用固定的 Terser 5.44.1 和
-javascript-obfuscator 5.10.0到每个JS模块，并调用正式的加壳器。
+本机格式源快照，应用固定的 Terser 5.51.4 和
+javascript-obfuscator 5.11.0到每个JS模块，并调用正式的加壳器。
 属性和全局变量被保留；控制流扁平化、自我防御
 代码、调试器防御和源映射被禁用。种子是固定的，
 已记录。这是混淆，而不是声称客户端代码无法恢复。

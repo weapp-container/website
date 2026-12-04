@@ -6,7 +6,7 @@ summary: "Public SDK Release Status. Versioned engineering reference from weapp-
 route: "/docs/engineering/weapp-container/docs/public-sdk-release/"
 locale: "en"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "docs/public-sdk-release.en.md"
 ---
 
@@ -14,12 +14,14 @@ sourcePath: "docs/public-sdk-release.en.md"
 
 [简体中文](/docs/engineering/weapp-container/docs/public-sdk-release/) · **English**
 
-Checked on 2026-11-25. Every currently visible release is a prerelease. There is no stable version. Source availability, anonymous registry downloads, successful builds, and device acceptance are separate states.
+Checked on 2026-12-02. Native SDKs, DevTools, and the core runtime still have no stable product release. `@weapp-container` toolchain packages published the same day have non-prerelease npm `latest` versions. Those versions are toolchain releases. Stable product releases of DevTools, the native SDKs, and the core runtime are still unpublished. Source availability, anonymous registry downloads, successful builds, and device acceptance are separate states.
+
+GitHub `runtime-v0.1.0-preview.7.1` and `devtools-v0.1.0-preview.7.4` are still prereleases. The dist-tags for `@weapp-container/sdk-contract` and `@weapp-container/react-native` match the 2026-11-27 record. Maven Central, pub.dev, CocoaPods, and the iOS / Desktop archive URLs were not requested again; those rows below remain the 2026-11-27 observations.
 
 | SDK / artifact | `0.1.0-preview.7.1` status | Current limitation |
 | --- | --- | --- |
 | Core runtime | GitHub prerelease `runtime-v0.1.0-preview.7.1` is anonymously downloadable | Prerelease only |
-| DevTools | GitHub prerelease `devtools-v0.1.0-preview.7.3` is anonymously downloadable | macOS provides arm64 and x86_64 DMGs; macOS and Windows packages are unsigned; prerelease only |
+| DevTools | GitHub prerelease `devtools-v0.1.0-preview.7.4` is anonymously downloadable | macOS provides arm64 and x86_64 DMGs; macOS and Windows packages are unsigned; prerelease only |
 | Android | Maven Central coordinate `io.github.weapp-container:weapp-container-android:0.1.0-preview.7.1` resolves | Prerelease only |
 | Contract | npm `@weapp-container/sdk-contract@0.1.0-preview.7.1` installs, and its `preview` dist-tag points to that version | `latest` still points to historical `0.1.0-preview.7.0`, which is not stable |
 | React Native | npm package `@weapp-container/react-native@0.1.0-preview.7.1` installs, its `preview` dist-tag points to that version, and its Android dependency resolves | `latest` also points to a prerelease; the pinned iOS native archive URL is unavailable |
@@ -46,11 +48,37 @@ dependencies:
   weapp_container: 0.1.0-preview.7.1
 ```
 
-Android, Flutter, Contract, and React Native package versions were checked through anonymous Maven Central, pub.dev, and npm metadata requests. Contract's `preview` dist-tag points to `0.1.0-preview.7.1`, while `latest` still retains historical `0.1.0-preview.7.0`. React Native's `latest` and `preview` tags both point to prerelease `0.1.0-preview.7.1`. Consumers should use exact versions or the `preview` tag until a stable release exists. The iOS and Desktop status also checks their GitHub releases, CocoaPods Specs, and pinned archive URLs. No `WeappContainer` or `WeappContainerDesktop` entry was found on CocoaPods Trunk.
+On 2026-11-27, Android, Flutter, Contract, and React Native package versions were checked through anonymous Maven Central, pub.dev, and npm metadata requests. The Contract and React Native npm dist-tags were checked again on 2026-12-02 and are unchanged. Contract's `preview` dist-tag points to `0.1.0-preview.7.1`, while `latest` still retains historical `0.1.0-preview.7.0`. React Native's `latest` and `preview` tags both point to prerelease `0.1.0-preview.7.1`. Consumers should use exact versions or the `preview` tag until a stable native release exists. The iOS and Desktop GitHub releases, CocoaPods Specs, and pinned archive URLs remain the 2026-11-27 observations and were not requested again. No `WeappContainer` or `WeappContainerDesktop` entry was found on CocoaPods Trunk at that time.
+
+## Toolchain npm packages
+
+On 2026-12-02 the following npm `latest` dist-tags were checked through anonymous registry metadata. The versions published at 2026-12-01 21:09–21:10 UTC (2026-12-02 05:09–05:10 Asia/Hong Kong) are:
+
+| Package | `latest` |
+| --- | --- |
+| `@weapp-container/container-manifest` | `0.2.0` |
+| `@weapp-container/node` | `0.2.0` |
+| `@weapp-container/agent` | `0.1.1` |
+| `@weapp-container/vite` | `0.1.1` |
+| `@weapp-container/vitest` | `0.1.1` |
+| `@weapp-container/runtime-darwin-arm64` | `0.1.1` |
+| `@weapp-container/runtime-darwin-x64` | `0.1.1` |
+| `@weapp-container/runtime-linux-arm64` | `0.1.1` |
+| `@weapp-container/runtime-linux-arm64-musl` | `0.1.1` |
+| `@weapp-container/runtime-linux-x64` | `0.1.1` |
+| `@weapp-container/runtime-linux-x64-musl` | `0.1.1` |
+| `@weapp-container/runtime-win32-arm64` | `0.1.1` |
+| `@weapp-container/runtime-win32-x64` | `0.1.1` |
+
+`@weapp-container/plugin-contract@0.1.0` was published earlier, at 2026-12-01 13:11 UTC. Its `latest` and `preview` dist-tags both point at `0.1.0`. `@weapp-container/agent@0.1.1` depends on `@weapp-container/container-manifest@0.2.0`. For the packages in the table, the `preview` dist-tag is still `0.1.0`.
+
+These GitHub Releases are not prereleases and have no installer assets. They serve the Node toolchain and QuickJS test subprocesses. Stable product releases of the native SDKs, DevTools, and the core runtime still follow the requirements at the end of this document.
 
 ## Unsigned DevTools prerelease installation
 
-The current `devtools-v0.1.0-preview.7.3` macOS and Windows installers are not platform-signed, so the first launch may show an operating-system warning. Choose the macOS DMG that matches the processor architecture, either arm64 or x86_64. Download only from the matching GitHub Release and compare the downloaded file's SHA-256 with the `SHA256SUMS` entry published there before removing its download marker.
+The current `devtools-v0.1.0-preview.7.4` macOS and Windows installers are not platform-signed, so the first launch may show an operating-system warning. Choose the macOS DMG that matches the processor architecture, either arm64 or x86_64. Download only from the matching GitHub Release and compare the downloaded file's SHA-256 with the `SHA256SUMS` entry published there before removing its download marker.
+
+Maintainers can run `pnpm devtools:loop:smoke` to exercise the local Web Player launcher, project preflight, first-screen rendering and interaction, in-place WXSS reload, JS restart, failed-build retention and recovery with the repository's minimal project. Pass `--project <dir>` to preflight, launch and inspect the first screen of another supported project. The JSON report defaults to `~/.codex/private-validation/weapp-container/devtools-loop/report.json`. This check uses the locally built simulator and headless Chromium. It does not establish conformance for official WeChat DevTools, GPU rendering, emulators or physical devices.
 
 On macOS, open the `.dmg`, drag `Weapp Container DevTools.app` to Applications, then run:
 
@@ -87,7 +115,19 @@ Each SDK example uses a portable fixture with a matching runtime version. Review
 
 ## Release Channels
 
-The release tools select a channel from the SDK semantic version. `X.Y.Z` creates a GitHub stable release and marks it latest. Versions with a prerelease identifier create GitHub prereleases. npm packages use the `latest` and `preview` dist-tags respectively. Maven Central, CocoaPods, and pub.dev continue to publish immutable version numbers. The currently public versions remain the prereleases listed above, and no stable installation coordinates have been produced.
+The native runtime publisher selects a channel from the semantic version. `X.Y.Z` may create a GitHub stable release and mark it Latest. A version with a prerelease identifier creates a GitHub prerelease and is not marked Latest. npm `latest` and `preview` dist-tags, and Maven Central, CocoaPods, and pub.dev, continue to publish immutable version numbers.
+
+repoctl creates a GitHub Release for each published npm package. A non-prerelease toolchain tag must not occupy the repository Latest release. The `Keep GitHub Latest on product releases` workflow runs after a release is published and can also be run manually. It moves Latest off those tags. The only tags allowed to remain Latest are stable `devtools-vX.Y.Z` and `runtime-vX.Y.Z` tags.
+
+The signed DevTools stable update manifest is published as `updates.json` on the fixed `devtools-stable` release:
+
+```text
+https://github.com/weapp-container/weapp-container/releases/download/devtools-stable/updates.json
+```
+
+Clients use that address. They do not use `/releases/latest/download/updates.json`. On 2026-12-02 the repository Latest release was `@weapp-container/container-manifest@0.2.0` (prerelease false, no assets). `/releases/latest/download/updates.json` followed that tag and returned 404. Preview tags do not sign or publish this manifest. A stable tag still fails before publishing when the macOS signing and notarization material, Windows Authenticode material, or update key is missing.
+
+The public install coordinates for the native SDKs, DevTools, and the core runtime remain the prereleases in the table above.
 
 ## Maintainer Credentials
 
@@ -167,7 +207,7 @@ Keep an encrypted backup and use the same key pair throughout the stable update 
 
 Add secrets under each repository's **Settings > Secrets and variables > Actions**. Add the public update key as a repository variable. Set the Base64 contents of `.p12`, `.p8`, and `.pfx` as `WEAPP_DEVTOOLS_MACOS_CERTIFICATE_BASE64`, `WEAPP_DEVTOOLS_MACOS_NOTARY_KEY_BASE64`, and `WEAPP_DEVTOOLS_WINDOWS_SIGNING_CERTIFICATE_BASE64`, respectively. Put the certificate export passwords in their matching `*_PASSWORD` secrets, the Mac identity in `WEAPP_DEVTOOLS_MACOS_SIGNING_IDENTITY`, and the API Key ID and Issuer ID in their matching secrets. Generate a separate strong password for `WEAPP_DEVTOOLS_MACOS_KEYCHAIN_PASSWORD` and keep it in a password manager. Encode files as single-line Base64 values. The workflow restores them on ephemeral runners. Never commit certificates, `.netrc`, GPG private keys, or key files.
 
-As of 2026-11-25, the core repository still needs the DevTools secrets `WEAPP_DEVTOOLS_MACOS_CERTIFICATE_BASE64`, `WEAPP_DEVTOOLS_MACOS_CERTIFICATE_PASSWORD`, `WEAPP_DEVTOOLS_MACOS_KEYCHAIN_PASSWORD`, `WEAPP_DEVTOOLS_MACOS_SIGNING_IDENTITY`, `WEAPP_DEVTOOLS_MACOS_NOTARY_KEY_BASE64`, `WEAPP_DEVTOOLS_MACOS_NOTARY_KEY_ID`, `WEAPP_DEVTOOLS_MACOS_NOTARY_ISSUER`, `WEAPP_DEVTOOLS_WINDOWS_SIGNING_CERTIFICATE_BASE64`, and `WEAPP_DEVTOOLS_WINDOWS_SIGNING_CERTIFICATE_PASSWORD`. The DevTools update key `WEAPP_DEVTOOLS_UPDATE_PRIVATE_KEY` and variable `WEAPP_DEVTOOLS_UPDATE_PUBLIC_KEY` are configured. Android Maven secrets are configured; `sdk-ios` and `sdk-desktop` do not yet have `COCOAPODS_TRUNK_TOKEN` configured. npm and pub.dev workflows use GitHub OIDC and need no long-lived publication token.
+As of 2026-11-27, GitHub secret-name queries show that the core repository still lacks the DevTools secrets `WEAPP_DEVTOOLS_MACOS_CERTIFICATE_BASE64`, `WEAPP_DEVTOOLS_MACOS_CERTIFICATE_PASSWORD`, `WEAPP_DEVTOOLS_MACOS_KEYCHAIN_PASSWORD`, `WEAPP_DEVTOOLS_MACOS_SIGNING_IDENTITY`, `WEAPP_DEVTOOLS_MACOS_NOTARY_KEY_BASE64`, `WEAPP_DEVTOOLS_MACOS_NOTARY_KEY_ID`, `WEAPP_DEVTOOLS_MACOS_NOTARY_ISSUER`, `WEAPP_DEVTOOLS_WINDOWS_SIGNING_CERTIFICATE_BASE64`, and `WEAPP_DEVTOOLS_WINDOWS_SIGNING_CERTIFICATE_PASSWORD`. The DevTools update private-key secret and public-key variable names are present. The `sdk-android` repository lists Maven username, password, and GPG signing-key secret names. Neither `sdk-ios` nor `sdk-desktop` lists `COCOAPODS_TRUNK_TOKEN`. These queries confirm secret names only. They do not verify the values, usability, or permissions. npm and pub.dev workflows use GitHub OIDC and need no long-lived publication token.
 
 GitHub CLI can write a secret from a protected local file without putting its value in command arguments or terminal output. Sign in as a GitHub account with repository administration access and set `SECURE_DIR` to a directory readable only by the maintainer, then run the commands for the relevant repository:
 
@@ -184,4 +224,4 @@ Application guides: [Apple Developer ID certificates](https://developer.apple.co
 
 ## Stable Release Requirements
 
-A stable release needs a distinct stable version, immutable installation archives for each SDK, anonymous installation-consumer verification, and target-platform build records for each package manager. `.7.1` is a prerelease and cannot be recorded as stable. The iOS and Desktop GitHub archives are unpublished, so SPM, CocoaPods, and React Native iOS paths that reference those archives cannot be reported as available.
+A stable product release needs a distinct stable version, immutable installation archives for each SDK, anonymous installation-consumer verification, and target-platform build records for each package manager. `.7.1` is a prerelease and cannot be recorded as stable. Non-prerelease toolchain npm versions do not meet these requirements. The iOS and Desktop GitHub archives are unpublished, so SPM, CocoaPods, and React Native iOS paths that reference those archives cannot be reported as available.

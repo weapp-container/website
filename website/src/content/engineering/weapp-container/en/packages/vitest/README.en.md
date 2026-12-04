@@ -6,7 +6,7 @@ summary: "@weapp-container/vitest. Versioned engineering reference from weapp-co
 route: "/docs/engineering/weapp-container/packages/vitest/index/"
 locale: "en"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "packages/vitest/README.en.md"
 ---
 
@@ -14,7 +14,19 @@ sourcePath: "packages/vitest/README.en.md"
 
 [简体中文](/docs/engineering/weapp-container/packages/vitest/index/) · **English**
 
-The Vitest plugin owns immutable pack generations for each Vitest project. Supply an explicit artifact factory; compilation stays outside this package. Fixtures create a separate real QuickJS subprocess per test.
+Vitest fixtures create a separate real QuickJS subprocess per test. Ordinary projects should use `weappContainer()` from `@weapp-container/vite` in the Vite configuration so the project's `weapp-vite` installation produces artifact generations automatically:
+
+Install `@weapp-container/vite`, `@weapp-container/vitest`, `vite`, `vitest` and the `weapp-vite` release required by the project. Supported Node versions are `22.23.4+` and `24.22.1+`.
+
+```ts
+import { defineConfig } from 'vitest/config'
+import { weapp } from 'weapp-vite/vite'
+import { weappContainer } from '@weapp-container/vite'
+
+export default defineConfig({ plugins: [weapp(), weappContainer()] })
+```
+
+Projects with a custom compiler can use the explicit artifact-factory configuration below and own the compiler lifecycle.
 
 ```ts
 // vitest.config.ts

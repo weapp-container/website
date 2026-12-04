@@ -6,7 +6,7 @@ summary: "Weapp Container Website. Versioned engineering reference from weapp-co
 route: "/docs/engineering/website/index/"
 locale: "en"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7ba78e06526ee2a23b2024f2c0744edea6742b0c"
+sourceCommit: "a06a15a7aa9b4e62fd374d5608db7023364a2a57"
 sourcePath: "README.en.md"
 ---
 
@@ -80,7 +80,7 @@ Manual GitHub deployment requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT
 <a id="许可与历史发行"></a>
 ## License and historical releases
 
-Repository-authored source uses Apache-2.0; see [LICENSE](https://github.com/weapp-container/website/blob/7ba78e06526ee2a23b2024f2c0744edea6742b0c/LICENSE) and [NOTICE](https://github.com/weapp-container/website/blob/7ba78e06526ee2a23b2024f2c0744edea6742b0c/NOTICE). Core and SDK source have their own license records. The pinned public demo ships a Noncommercial Runtime License; publishing website source does not turn its binary into an Apache-2.0 distribution.
+Repository-authored source uses Apache-2.0; see [LICENSE](https://github.com/weapp-container/website/blob/a06a15a7aa9b4e62fd374d5608db7023364a2a57/LICENSE) and [NOTICE](https://github.com/weapp-container/website/blob/a06a15a7aa9b4e62fd374d5608db7023364a2a57/NOTICE). Core and SDK source have their own license records. The pinned public demo ships a Noncommercial Runtime License; publishing website source does not turn its binary into an Apache-2.0 distribution.
 
 Historical releases retain their original versions, hashes, and shipped terms in private archives. Updated download tools resolve exact frozen legacy versions. Source access, archive download access, and redistribution rights must be evaluated separately; see [platforms](/en/docs/engineering/website/docs/platforms/).
 

@@ -6,7 +6,7 @@ summary: "Dev Player chrome fixture. Versioned engineering reference from weapp-
 route: "/docs/engineering/weapp-container/examples/apps/player-chrome-app/index/"
 locale: "en"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "examples/apps/player-chrome-app/README.en.md"
 ---
 

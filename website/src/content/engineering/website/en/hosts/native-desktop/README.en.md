@@ -6,7 +6,7 @@ summary: "C++ native hosts. Versioned engineering reference from weapp-container
 route: "/docs/engineering/website/hosts/native-desktop/index/"
 locale: "en"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7ba78e06526ee2a23b2024f2c0744edea6742b0c"
+sourceCommit: "a06a15a7aa9b4e62fd374d5608db7023364a2a57"
 sourcePath: "hosts/native-desktop/README.en.md"
 ---
 

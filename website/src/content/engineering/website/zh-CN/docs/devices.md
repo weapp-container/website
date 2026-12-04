@@ -6,7 +6,7 @@ summary: "Web 演示设备。来自 weapp-container/website 的版本化工程�
 route: "/docs/engineering/website/docs/devices/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7ba78e06526ee2a23b2024f2c0744edea6742b0c"
+sourceCommit: "a06a15a7aa9b4e62fd374d5608db7023364a2a57"
 sourcePath: "docs/devices.md"
 ---
 
@@ -18,7 +18,7 @@ sourcePath: "docs/devices.md"
 
 本轮全屏与 `hostLayout` 改动的验证范围见 [Duo 全屏验收记录](/docs/engineering/website/docs/duo-fullscreen-verification/)。[candidate9 历史记录](/docs/engineering/website/docs/duo-verification/) 保留其原有候选身份与结论。
 
-设备尺寸统一维护在 [`website/device-profiles.json`](https://github.com/weapp-container/website/blob/7ba78e06526ee2a23b2024f2c0744edea6742b0c/website/device-profiles.json)。官网和 iframe 消费同一注册表；staging 校验两种方向的几何结构和已核验标记后，将注册表写入哈希资产闭包。来源字段用于追溯独立测量，staging 不会重新运行 UIKit witness 或核对私有原始记录。URL 只接受 `scene`、`device`、`display`、`rotation`，其中 `rotation` 为 `0` 或 `90`，不能指定任意运行库、pack 或权限。
+设备尺寸统一维护在 [`website/device-profiles.json`](https://github.com/weapp-container/website/blob/a06a15a7aa9b4e62fd374d5608db7023364a2a57/website/device-profiles.json)。官网和 iframe 消费同一注册表；staging 校验两种方向的几何结构和已核验标记后，将注册表写入哈希资产闭包。来源字段用于追溯独立测量，staging 不会重新运行 UIKit witness 或核对私有原始记录。URL 只接受 `scene`、`device`、`display`、`rotation`，其中 `rotation` 为 `0` 或 `90`，不能指定任意运行库、pack 或权限。
 
 默认设备是 **iPhone Duo 展开内屏的自然方向**：实际 Open 操作后的整屏为 `951 × 669` pt，方向为 landscape，安全内容区域为 `867 × 635` pt，模拟 DPR 为 `3`。旋转后的内屏为 `669 × 951` pt，安全内容区域为 `669 × 835` pt。这里的 `0` 表示真实采样起始姿态；它不等于统一的竖屏，也不能通过交换分辨率轴推导。
 
@@ -44,7 +44,7 @@ Apple 数据采样于 2026-11-06，使用 Xcode 27.2（27B52）、Swift 6.4.2 �
 - `metricsSafeArea` 是 UIKit 安全矩形转换到 `screen.fixedCoordinateSpace` 后的六字段矩形；`screenFixed` 记录该坐标空间的尺寸。它作为 `metrics.safeArea` 原样传入运行时，不能按当前横竖屏猜测轴或镜像。
 - 例如 Duo 内屏 rotation 90 的当前内容顶部为 `82`，固定坐标安全矩形顶部为 `34`。两者属于不同坐标空间，不能互相替代。Duo 当前方向右侧 `84` pt 的 inset 同样来自实测。
 
-Pixel 7 使用安装的 Playwright **1.56.1** `Pixel 7` 和 `Pixel 7 landscape` 两个网页内容窗口预设，未采样原生 Android 安全区。两个演示窗口分别为 `412 × 839` 和 `863 × 360`，横屏不是竖屏尺寸换轴。预设屏幕 `412 × 915` 和 `915 × 412` 仅记录在各方向的 provenance 中；演示将浏览器内容窗口作为逻辑整屏，不虚构状态栏高度或原生 insets。界面明确标为“网页预览”，测试直接对照已安装版本的两个 descriptor。
+Pixel 7 使用安装的 Playwright **1.65.2** `Pixel 7` 和 `Pixel 7 landscape` 两个网页内容窗口预设，未采样原生 Android 安全区。两个演示窗口分别为 `412 × 839` 和 `863 × 360`，横屏不是竖屏尺寸换轴。预设屏幕 `412 × 915` 和 `915 × 412` 仅记录在各方向的 provenance 中；演示将浏览器内容窗口作为逻辑整屏，不虚构状态栏高度或原生 insets。界面明确标为“网页预览”，测试直接对照已安装版本的两个 descriptor。
 
 这些是模拟器或浏览器预览记录，不能作为真机安装、签名或真机交互验证的证明。真机验证需要独立记录设备、系统、构建身份和运行结果。
 

@@ -114,8 +114,8 @@
         "repository": "weapp-container/website",
         "path": "docs/devices.md"
       },
-      "reviewedChineseSummary": "Web 演示设备；测量来源与坐标；生命周期与渲染；页面使用 hostLayout",
-      "reviewedChineseSha256": "c5b9ed064e2287ace41b7f93ad5d88ccc138e60a4841b2a2eef3664ae5d7a26c",
+      "reviewedChineseSummary": "Pixel 7 浏览器预设与 Playwright 版本已复核",
+      "reviewedChineseSha256": "4eebd5f8ec99ac57da190a24968b3ccb76a4e17d58fb7dd85ac0d7fb4fb113a1",
       "legacyHeadingIds": [
         "web-演示设备",
         "测量来源与坐标",
@@ -325,8 +325,8 @@
         "repository": "weapp-container/website",
         "path": "tools/TOOLCHAIN.md"
       },
-      "reviewedChineseSummary": "私人展览包",
-      "reviewedChineseSha256": "7dbd88d590a46d8a61fc94de8b5a210febf344c0ccdaabbc278e7c863cdd5639",
+      "reviewedChineseSummary": "小程序加壳工具链的 Terser 与 javascript-obfuscator 版本已复核",
+      "reviewedChineseSha256": "f238d41c381deac523124f6b6da89f7a63c3f7e64493804a862ecd057935a840",
       "legacyHeadingIds": [
         "private-showcase-packer"
       ]

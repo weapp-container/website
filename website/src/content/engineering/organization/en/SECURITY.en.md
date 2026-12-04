@@ -6,7 +6,7 @@ summary: "Reporting security issues. Versioned engineering reference from weapp-
 route: "/docs/engineering/organization/security/"
 locale: "en"
 sourceRepository: "weapp-container/.github"
-sourceCommit: "f074bbba1f71465329b934c7d09e02b06419e3bf"
+sourceCommit: "dbf157301b4be84a8da33e5e4081edf1af7b9052"
 sourcePath: "SECURITY.en.md"
 ---
 

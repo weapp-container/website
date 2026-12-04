@@ -6,7 +6,7 @@ summary: "SDK Maintainer Source Build Guide. Versioned engineering reference fro
 route: "/docs/engineering/weapp-container/docs/sdk-source-build/"
 locale: "en"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "docs/sdk-source-build.en.md"
 ---
 

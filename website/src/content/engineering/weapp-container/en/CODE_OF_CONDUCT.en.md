@@ -6,7 +6,7 @@ summary: "Behavior Guidelines. Versioned engineering reference from weapp-contai
 route: "/docs/engineering/weapp-container/code_of_conduct/"
 locale: "en"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "a302db022d47c83963bfe8aa5799bb6332a1c363"
 sourcePath: "CODE_OF_CONDUCT.en.md"
 ---
 
