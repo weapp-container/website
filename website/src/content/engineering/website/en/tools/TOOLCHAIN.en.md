@@ -6,7 +6,7 @@ summary: "Private showcase packer. Versioned engineering reference from weapp-co
 route: "/docs/engineering/website/tools/toolchain/"
 locale: "en"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7ba78e06526ee2a23b2024f2c0744edea6742b0c"
+sourceCommit: "7755b3d17efc5b6b4562764999af24994c835e62"
 sourcePath: "tools/TOOLCHAIN.en.md"
 ---
 
@@ -51,8 +51,8 @@ node tools/build-miniapp.mjs --toolchain .runtime/tooling --out artifacts/miniap
 
 The normal build rejects an existing output and never edits miniapp sources.
 It verifies the external receipt pin and every toolchain file, stages a frozen
-native-format source snapshot, applies pinned Terser 5.44.1 and
-javascript-obfuscator 5.10.0 to each JS module, and invokes the formal packer.
+native-format source snapshot, applies pinned Terser 5.51.4 and
+javascript-obfuscator 5.11.0 to each JS module, and invokes the formal packer.
 Properties and globals are preserved; control-flow flattening, self-defending
 code, debugger defenses and source maps are disabled. The seed is fixed and
 recorded. This is obfuscation, not a claim that client code cannot be recovered.

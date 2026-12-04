@@ -6,7 +6,7 @@ summary: "Flex 订单固定装置。来自 weapp-container/weapp-container 的�
 route: "/docs/engineering/weapp-container/examples/apps/flex-order-app/index/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "818acf76e2f61ae3be8f6dca03df280c27d8d792"
 sourcePath: "examples/apps/flex-order-app/README.md"
 ---
 

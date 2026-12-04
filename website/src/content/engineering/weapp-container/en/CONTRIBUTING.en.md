@@ -6,7 +6,7 @@ summary: "Contributing. Versioned engineering reference from weapp-container/wea
 route: "/docs/engineering/weapp-container/contributing/"
 locale: "en"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "818acf76e2f61ae3be8f6dca03df280c27d8d792"
 sourcePath: "CONTRIBUTING.en.md"
 ---
 
@@ -17,6 +17,8 @@ sourcePath: "CONTRIBUTING.en.md"
 
 
 Please read the README in the root directory, the architecture, and the module documentation. Use Node.js 24.x, pnpm 10.15.1, and Rust stable, recursively initialize the fixed submodules, and run `pnpm install --frozen-lockfile`.
+
+Read the [source size and module decomposition policy](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/docs/engineering/source-size-policy.md) before changing a large file. Production source at 800 lines produces a warning and source over 1200 lines blocks CI. Split by responsibility while preserving public APIs, serialized contracts, and lifecycle semantics.
 
 Create a short-lived feature or bug fix branch from `main`, for example `feat/<topic>` or `fix/<topic>`. PRs should describe the triggering mechanism, root cause, behavioral changes, and verification results. SDK modifications should first be submitted to a separate repository, then the main repository pointer should be updated. Do not submit cache files, signature materials, runtime archives, or device personal data.
 

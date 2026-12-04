@@ -6,7 +6,7 @@ summary: "双语文档维护。来自 weapp-container/website 的版本化工程
 route: "/docs/engineering/website/tools/documentation/index/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7ba78e06526ee2a23b2024f2c0744edea6742b0c"
+sourceCommit: "7755b3d17efc5b6b4562764999af24994c835e62"
 sourcePath: "tools/documentation/README.md"
 ---
 

@@ -6,7 +6,7 @@ summary: "展示桥1。来自 weapp-container/website 的版本化工程说明�
 route: "/docs/engineering/website/miniapp/bridge/"
 locale: "zh-CN"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7ba78e06526ee2a23b2024f2c0744edea6742b0c"
+sourceCommit: "7755b3d17efc5b6b4562764999af24994c835e62"
 sourcePath: "miniapp/BRIDGE.md"
 ---
 

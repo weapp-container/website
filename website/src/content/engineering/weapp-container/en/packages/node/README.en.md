@@ -6,7 +6,7 @@ summary: "@weapp-container/node. Versioned engineering reference from weapp-cont
 route: "/docs/engineering/weapp-container/packages/node/index/"
 locale: "en"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "818acf76e2f61ae3be8f6dca03df280c27d8d792"
 sourcePath: "packages/node/README.en.md"
 ---
 
@@ -15,6 +15,14 @@ sourcePath: "packages/node/README.en.md"
 [简体中文](/docs/engineering/weapp-container/packages/node/index/) · **English**
 
 Drive the real Rust + QuickJS mini-program runtime from Node. Each container owns an isolated subprocess, Session, storage and business heap. Pages and components load from verified portable packs.
+
+## Installation and support
+
+```sh
+npm install @weapp-container/node
+```
+
+Supported Node versions are `22.23.4+` and `24.22.1+`. npm installs the matching macOS, Linux or Windows runtime package for the current platform and libc. Rust and lifecycle install scripts are not required.
 
 ```ts
 import { createContainer } from '@weapp-container/node'
@@ -76,6 +84,6 @@ Default turn execution budget is 1000 ms, guest bootstrap budget 5000 ms, test-h
 
 ## Binaries
 
-Optional npm platform packages provide macOS arm64 and Linux x64 glibc binaries without requiring Rust. Override with `binaryPath` or `WEAPP_CONTAINER_TEST_BINARY`. Source checkouts use `pnpm testing:build`; the SDK never invokes Cargo implicitly.
+Optional npm platform packages provide macOS arm64/x64, Linux x64/arm64 glibc and musl, and Windows x64/arm64 binaries without requiring Rust. Linux selects the package for the libc used by the current Node process. Override with `binaryPath` or `WEAPP_CONTAINER_TEST_BINARY`. Source checkouts use `pnpm testing:build`; the SDK never invokes Cargo implicitly.
 
 Tests validate container logic and the logical tree. They do not certify external platforms or device capabilities. Node `vi.mock`, `vi.useFakeTimers` and default coverage do not automatically affect QuickJS business artifacts.

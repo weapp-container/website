@@ -6,7 +6,7 @@ summary: "Modern synchronous View example. Versioned engineering reference from 
 route: "/docs/engineering/weapp-container/examples/apps/modern-view-app/index/"
 locale: "en"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "818acf76e2f61ae3be8f6dca03df280c27d8d792"
 sourcePath: "examples/apps/modern-view-app/README.en.md"
 ---
 

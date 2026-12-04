@@ -6,11 +6,13 @@ summary: "Weapp Container. Versioned engineering reference from weapp-container/
 route: "/docs/engineering/weapp-container/index/"
 locale: "en"
 sourceRepository: "weapp-container/weapp-container"
-sourceCommit: "f4dab7049ac27a57ca67e1a17c32abf61f1a7266"
+sourceCommit: "818acf76e2f61ae3be8f6dca03df280c27d8d792"
 sourcePath: "README.en.md"
 ---
 
 # Weapp Container
+
+Create a branded mini-program, preview it locally, and embed one portable pack in Android and iOS hosts. Existing projects can start with compatibility inspection. [Vendor quickstart](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/docs/vendor-onboarding.en.md)
 
 [简体中文](/docs/engineering/weapp-container/index/) · **English**
 
@@ -23,6 +25,17 @@ This community-developed project is not affiliated with, officially authorized o
 Use the desktop DevTools from the [download page](https://container.weapp.dev/downloads/). Choose the installer for your operating system and processor, then open an existing mini-program project. You can also try fixed samples in the [online demo](https://container.weapp.dev/) without downloading project source.
 
 For application integration, start with the public SDK package or release archive for your platform. See the [SDK release status](/en/docs/engineering/weapp-container/docs/public-sdk-release/).
+
+### Node test integration
+
+Install the Node bindings directly from npm. Supported Node versions are `22.23.4+` and `24.22.1+`. npm selects the matching QuickJS runtime for the current platform without Rust.
+
+```sh
+npm install @weapp-container/node
+npm install -D @weapp-container/vite @weapp-container/vitest vite vitest weapp-vite
+```
+
+Configure `weapp()` and `weappContainer()` together in `vite.config.ts` or `vitest.config.ts`. Test files import `test` and `expect` from `@weapp-container/vitest`. See [`packages/node/README.en.md`](/en/docs/engineering/weapp-container/packages/node/index/) and [`packages/vitest/README.en.md`](/en/docs/engineering/weapp-container/packages/vitest/index/) for the API and lifecycle contract.
 
 ## Repository development checks
 
@@ -37,9 +50,11 @@ pnpm api:inventory:verify
 
 The Node bindings consume source directories or prebuilt portable packs. Callers choose and manage any compiler, host service, or external network integration themselves.
 
+Application developers can start with the [mini-program development loop](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/docs/mini-program-closed-loop.en.md), which connects inspection, compilation, preview, scenario testing, and auditable release in one path.
+
 ## Native SDK Examples and Release Status
 
-Reference consumers for Android, iOS, React Native, Flutter, and Desktop live in the `sdk/` submodules. They cover pack loading, sessions, views, messages, navigation, storage, and lifecycle ownership. Public registries currently provide the `0.1.0-preview.7.1` prerelease, and no stable version is available. See the [SDK release status](/en/docs/engineering/weapp-container/docs/public-sdk-release/) and each SDK README for normal installation methods, limitations, and runnable examples. The [source build guide](/en/docs/engineering/weapp-container/docs/sdk-source-build/) is for SDK maintainers rebuilding release artifacts.
+Reference consumers for Android, iOS, React Native, Flutter, and Desktop live in the `sdk/` submodules. They cover pack loading, sessions, views, messages, navigation, storage, and lifecycle ownership. Public registries still provide the native SDKs as the `0.1.0-preview.7.1` prerelease. DevTools and the core runtime also have no stable release. `@weapp-container` additionally publishes non-prerelease toolchain packages; those are toolchain releases, and a stable product release is still unpublished. See the [SDK release status](/en/docs/engineering/weapp-container/docs/public-sdk-release/) and each SDK README for normal installation methods, limitations, and runnable examples. The [source build guide](/en/docs/engineering/weapp-container/docs/sdk-source-build/) is for SDK maintainers rebuilding release artifacts.
 
 - [Android example app](/en/docs/engineering/sdk-android/consumer/index/)
 - [iOS UIKit example app](/en/docs/engineering/sdk-ios/examples/consumer/index/)
@@ -53,6 +68,14 @@ Reference consumers for Android, iOS, React Native, Flutter, and Desktop live in
 The desktop DevTools packages include pinned Node.js, weapp-vite, the manifest packer and the simulator. After installation, choose a project directory. The launcher checks `project.config.json`, the source `app.json`, the compiler compatibility matrix and project dependencies before starting the Web Player or Desktop Player. The current production samples are `examples/apps/community/miniprogram-demo-text`, `ant-design-button`, `taro-blended`, and `examples/apps/shop-demo`.
 
 Each package includes `weapp-devtools.json` with source, compiler, Node, compatibility and file-hash metadata. Stable releases use a signed update manifest, Developer ID signing and notarization for macOS, and Authenticode signing for Windows MSI. The release workflow fails before publishing when stable signing inputs are missing. Preview releases do not participate in stable updates. Release signing, platform installation and official-tool evidence remain platform-specific and are not replaced by local headless checks.
+
+Maintainers can exercise the launcher, project preflight, Web Player rendering and interaction, in-place WXSS reload, JS restart, failed-build retention and recovery with the repository's minimal project:
+
+```sh
+pnpm devtools:loop:smoke
+```
+
+The report defaults to `~/.codex/private-validation/weapp-container/devtools-loop/report.json`. Pass `--project <dir>` to preflight, launch and inspect the first screen of another supported project. The full hot-reload regression uses the repository's minimal project. This check uses the locally built simulator and headless Chromium. It covers the local Web development loop. The official WeChat DevTools baseline and real devices remain separate gates.
 
 ### Launch unsigned prereleases
 
@@ -90,7 +113,7 @@ cargo run -p container-simulator --features quickjs-native -- \
   run --pack ./artifacts/game --snapshot ./artifacts/game/snapshot.json
 ```
 
-This path requires `game.json` and `game.js`. It does not decrypt platform packages. The portable game runtime provides a Canvas 2D subset, frame scheduling, and normalized host events through `game.event` for touch, keyboard, sensor, audio interruption and memory warnings. App visibility uses `app.lifecycle`; viewport updates resize the game Canvas and notify `wx.onWindowResize`. Event payloads follow [`schemas/game-event-v1.schema.json`](https://github.com/weapp-container/weapp-container/blob/f4dab7049ac27a57ca67e1a17c32abf61f1a7266/schemas/game-event-v1.schema.json). API support remains capability-negotiated. Official DevTools, GPU and device parity remain unverified.
+This path requires `game.json` and `game.js`. It does not decrypt platform packages. The portable game runtime provides a Canvas 2D subset, frame scheduling, and normalized host events through `game.event` for touch, keyboard, sensor, audio interruption and memory warnings. App visibility uses `app.lifecycle`; viewport updates resize the game Canvas and notify `wx.onWindowResize`. Event payloads follow [`schemas/game-event-v1.schema.json`](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/schemas/game-event-v1.schema.json). API support remains capability-negotiated. Official DevTools, GPU and device parity remain unverified.
 
 ## Open-source mini-program examples
 
@@ -109,7 +132,7 @@ pnpm simulator:dev:smoke -- \
   --project examples/apps/community/miniprogram-demo-text
 ```
 
-Replace `miniprogram-demo-text` with `ant-design-button` or `taro-blended` for the other samples. See [`examples/apps/community/README.en.md`](https://github.com/weapp-container/weapp-container/blob/f4dab7049ac27a57ca67e1a17c32abf61f1a7266/examples/apps/community/README.en.md) for the complete sample list, commands, and source records.
+Replace `miniprogram-demo-text` with `ant-design-button` or `taro-blended` for the other samples. See [`examples/apps/community/README.en.md`](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/examples/apps/community/README.en.md) for the complete sample list, commands, and source records.
 
 To keep the simulator running in a browser:
 
@@ -120,4 +143,4 @@ cargo run -p container-simulator --features quickjs-native -- \
 
 ## License
 
-Apache-2.0. See [NOTICE](https://github.com/weapp-container/weapp-container/blob/f4dab7049ac27a57ca67e1a17c32abf61f1a7266/NOTICE) and [SECURITY](/en/docs/engineering/weapp-container/security/).
+Apache-2.0. See [NOTICE](https://github.com/weapp-container/weapp-container/blob/818acf76e2f61ae3be8f6dca03df280c27d8d792/NOTICE) and [SECURITY](/en/docs/engineering/weapp-container/security/).

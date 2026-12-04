@@ -6,7 +6,7 @@ summary: "Kotlin host. Versioned engineering reference from weapp-container/webs
 route: "/docs/engineering/website/hosts/native-android/index/"
 locale: "en"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7ba78e06526ee2a23b2024f2c0744edea6742b0c"
+sourceCommit: "7755b3d17efc5b6b4562764999af24994c835e62"
 sourcePath: "hosts/native-android/README.en.md"
 ---
 

@@ -6,7 +6,7 @@ summary: "Full-end demonstration and access to historical products. Versioned en
 route: "/docs/engineering/website/docs/platforms/"
 locale: "en"
 sourceRepository: "weapp-container/website"
-sourceCommit: "7ba78e06526ee2a23b2024f2c0744edea6742b0c"
+sourceCommit: "7755b3d17efc5b6b4562764999af24994c835e62"
 sourcePath: "docs/platforms.en.md"
 ---
 
