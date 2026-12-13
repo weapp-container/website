@@ -32,7 +32,7 @@ if (await access(contractModule).then(() => true).catch(() => false)) {
   }
   if (close < 0) throw new Error('DEFAULT_CAPABILITIES source is malformed');
   const capabilities = Function(`"use strict"; return (${source.slice(open + 'Object.freeze('.length, close)});`)();
-  const integrity = await import(pathToFileURL(resolve(sourceRoot, 'tools/container-manifest/src/json-integrity.mjs')).href);
+  const integrity = await import(pathToFileURL(resolve(sourceRoot, 'tools/container-manifest/src/json-integrity.ts')).href);
   contract = { DEFAULT_CAPABILITIES: capabilities, canonicalize: integrity.canonicalize, sha256: integrity.sha256 };
 }
 const capabilities = Object.fromEntries(Object.entries(contract.DEFAULT_CAPABILITIES).sort(([left], [right]) => Buffer.compare(Buffer.from(left), Buffer.from(right))));
