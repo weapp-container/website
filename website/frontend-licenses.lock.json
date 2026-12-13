@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "showcase-frontend-license-lock",
-  "packageLockSha256": "ec90b908889b0bd3a2ff49fe6dc55ddb8752be0a0d12adce0041572fc09c2825",
+  "packageLockSha256": "32256f0044048ade03fad5e543282c291a7499d766015613e459dd46a8ee41d6",
   "scope": "Reviewed conservative package set; each production client chunk is checked against it during generateBundle. Vite and Rolldown are retained for generated runtime helpers.",
   "packages": [
     {
