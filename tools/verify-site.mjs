@@ -15,6 +15,7 @@ import {verifyDocumentationSnapshot} from './documentation-snapshot.mjs';
 import {verifyApiExamples} from './api-examples.mjs';
 import {generateCapabilityGuides} from './generate-capability-guide.mjs';
 import {siteReferences} from './site-html.mjs';
+import fleet from '../website/qianfan-du.lock.json' with {type: 'json'};
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const base = resolve(root,'dist');
@@ -71,8 +72,17 @@ for(const file of inventory.files) {
 }
 const actualRuntime = (await walk(runtime)).map(path=>relative(runtime,path)).sort();
 assert.deepEqual(actualRuntime,[...inventory.files.map(file=>file.path),'deployment-inventory.json'].sort(),'Unreviewed runtime file');
+// The standalone Canvas sample must never enter the pinned QuickJS showcase tree.
+assert.match(fleet.entry, /^\/games\/qianfan-du\/v\d+\/$/);
+const gameRoot = resolve(base, `.${fleet.entry}`);
+assert.deepEqual((await walk(gameRoot)).map(path => relative(gameRoot, path).split('\\').join('/')).sort(), Object.keys(fleet.files).sort(), 'Unexpected game files');
+for (const [name, pin] of Object.entries(fleet.files)) {
+  const content = await readFile(resolve(gameRoot, name));
+  assert.equal(content.length, pin.size, `Game asset size differs: ${name}`);
+  assert.equal(sha(content), pin.sha256, `Game asset digest differs: ${name}`);
+}
 const requiredPages = [
-  'index.html','demo/index.html','platforms/index.html','guide/index.html','downloads/index.html','404.html',
+  'index.html','demo/index.html','demo/qianfan-du/index.html','platforms/index.html','guide/index.html','downloads/index.html','404.html',
   ...docsPages.map(page => `${page.path.slice(1)}index.html`),
   ...apiInventory.apis.map(api => `docs/api/${apiSlug(api.id)}/index.html`),
 ];
@@ -92,7 +102,7 @@ for(const api of apiInventory.apis) {
 }
 const sitemap = await readFile(resolve(base,'sitemap.xml'),'utf8');
 const sitemapRoutes = new Set([...sitemap.matchAll(/<loc>https:\/\/container\.weapp\.dev([^<]*)<\/loc>/g)].map(match => match[1]));
-for(const path of ['/','/demo/','/platforms/','/guide/','/downloads/',...docsPages.map(page=>page.path),...apiInventory.apis.map(api=>`/docs/api/${apiSlug(api.id)}/`)]) {
+for(const path of ['/','/demo/','/demo/qianfan-du/','/en/demo/qianfan-du/','/platforms/','/guide/','/downloads/',...docsPages.map(page=>page.path),...apiInventory.apis.map(api=>`/docs/api/${apiSlug(api.id)}/`)]) {
   assert.ok(sitemapRoutes.has(path),`Sitemap omits ${path}`);
 }
 const downloadsHtml = await readFile(resolve(base, 'downloads/index.html'), 'utf8');

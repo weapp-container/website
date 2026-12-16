@@ -1,0 +1,15 @@
+---
+import {localeFromPath, ui} from '../data/i18n.mjs';
+const {copy, copied, copyError} = ui(localeFromPath(Astro.url.pathname));
+---
+<script define:vars={{copy, copied, copyError}}>
+  document.querySelectorAll('.docs-code-block').forEach(wrapper => {
+    const pre = wrapper.querySelector('pre'), button = wrapper.querySelector('button'); if (!pre || !button) return;
+    button.textContent = copy; button.setAttribute('aria-label', copy);
+    button.addEventListener('click', async () => {
+      try {await navigator.clipboard.writeText(pre.querySelector('code')?.textContent || pre.textContent || ''); button.textContent = copied;}
+      catch {button.textContent = copyError;}
+      window.setTimeout(() => {button.textContent = copy;}, 1200);
+    });
+  });
+</script>

@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import {localeFromPath, ui} from '../data/i18n.mjs';
+import {localeFromPath, localizedPath, ui} from '../data/i18n.mjs';
 import copy from '../data/marketing-copy.json';
 import Demo from '../components/Demo';
 
@@ -17,6 +17,7 @@ const t = (value: string) => isEn ? copy[value.trim() as keyof typeof copy] || v
         <span class="demo-subbar-meta">Dedicated Worker · QuickJS/WASM + CanvasKit · restricted-showcase</span>
       </div>
       <p class="demo-subbar-note">{ui(locale).demoChinese}</p>
+      <a class="text-link" href={localizedPath('/demo/qianfan-du/', locale)}>{isEn ? 'Game case study: Qianfan Du' : '小游戏制作案例：千帆渡'} →</a>
     </div>
   </div>
   <Demo locale={locale} client:load />

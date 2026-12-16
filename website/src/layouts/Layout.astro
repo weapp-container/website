@@ -86,10 +86,15 @@ const mobileNav = [...nav, ['/downloads/', text.downloads]];
     </div>
     <script>
       document.querySelectorAll<HTMLAnchorElement>('[data-language-switch]').forEach(link => {
-        const target = new URL(link.href);
-        target.search = location.search;
-        target.hash = location.hash;
-        link.href = target.href;
+        const syncDestination = () => {
+          const target = new URL(link.href);
+          target.search = location.search;
+          target.hash = location.hash;
+          link.href = target.href;
+        };
+        syncDestination();
+        window.addEventListener('hashchange', syncDestination);
+        link.addEventListener('click', syncDestination);
       });
       (() => {
         const btn = document.querySelector<HTMLButtonElement>('#theme-toggle');
