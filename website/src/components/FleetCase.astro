@@ -67,6 +67,7 @@ startContainerGame(createGame, {
     <section class="walkthrough">
       <h2>{en ? 'How it works' : '从第一帧到第一场护航'}</h2>
       <p>{en ? 'Press Enter twice in the game or choose the red button on both screens. Tap the central lighthouse to intercept red sails. After the first wave, pick the lower option for two more escorts.' : '点「整备船队」和「扬帆出港」，也可以在游戏内按两次回车。首航点中央灯塔，靠近红帆就会自动交战。第一波结束后，选「增援」守住灯火。'}</p>
+      <p>{en ? 'Your ships send out cyan orbs with gold trails. Red sails fire orange orbs. Raise the shield before impact to block a hit on your fleet. The lighthouse stays exposed.' : '青金光弹来自我方，橙红光弹来自敌方。光弹命中才扣耐久；提前开护阵，船上会显示「挡」。护阵保护船队，不保护灯塔。'}</p>
       <p>{en ? 'Drag or use WASD to steer. F changes formation, Space shields, Shift dashes and P pauses. Choose supplies with 1 or 2.' : '拖动或用 WASD 领航，F 变阵、空格护阵、Shift 突进、P 暂停，按 1 或 2 选择补给。'}</p>
       <ol>
         {steps.map(({file, title, detail}, i) => (

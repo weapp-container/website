@@ -1,15 +1,15 @@
 {
   "entry": "/games/qianfan-du/v1/",
   "repository": "https://github.com/weapp-container/weapp-container",
-  "revision": "17e1ea11ae36375e4c64bd7dc8486b1c0d3b1514",
+  "revision": "1db4c07e72fe082b520466f2b601764bbfc8704f",
   "files": {
     "assets/fleet.png": {
       "size": 34932,
       "sha256": "56985b773b633af477f5029ac21eca66e698f2a336f931066c8006f3fe228063"
     },
-    "assets/index-MgDK9gdR.js": {
-      "size": 98391,
-      "sha256": "2a8a4a8f52cbf55e66142f8a88f473fed3eadd46192bb23ff49d788f0aec7336"
+    "assets/index-DjqTs1SQ.js": {
+      "size": 100755,
+      "sha256": "c5c2b925b1b92b6d0a0f475e5909764c6a2340441db50a70fce553fea3132ead"
     },
     "assets/ports.png": {
       "size": 252070,
@@ -17,7 +17,7 @@
     },
     "index.html": {
       "size": 803,
-      "sha256": "6570ae2a03889402c2ed32f3598238925d3b5c1998be179dbebe38b07578d013"
+      "sha256": "eb37dc2bde03f435f5a91a9f805cb56a3b6954249dda917619183b8662b8111d"
     }
   }
 }
