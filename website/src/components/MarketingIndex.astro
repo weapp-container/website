@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import FleetFeature from './FleetFeature.astro';
 import {localeFromPath, localizedPath} from '../data/i18n.mjs';
 import copy from '../data/marketing-copy.json';
 import status from '../../../platforms/status.json';
@@ -354,6 +355,8 @@ const sdkGroups = [
       </div>
     </section>
   </div>
+
+  <FleetFeature />
 
   <!-- SECTION 2: ARCHITECTURE PIPELINE FLOW (Scroll-triggered & Interactive Replay) -->
   <section class="pb-sec section-wrap" data-reveal>

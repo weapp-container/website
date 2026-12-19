@@ -35,7 +35,7 @@ try {
   context = await browser.newContext({ viewport: { width: 1365, height: 960 }, reducedMotion: 'reduce', colorScheme: 'light' });
   const page = await context.newPage();
   for (const path of [
-    '/', '/guide/', '/platforms/', '/demo/', '/downloads/',
+    '/', '/guide/', '/platforms/', '/demo/', '/demo/qianfan-du/', '/downloads/',
     '/docs/architecture/',
     '/docs/engineering/sdk-ios/index/',
     ...docsPages.map(item => item.path),

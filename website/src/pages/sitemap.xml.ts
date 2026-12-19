@@ -7,6 +7,7 @@ import {contentPages} from '../data/content-pages';
 const routes = [
   '/',
   '/demo/',
+  '/demo/qianfan-du/',
   '/platforms/',
   '/guide/',
   '/downloads/',

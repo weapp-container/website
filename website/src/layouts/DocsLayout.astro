@@ -1,6 +1,7 @@
 ---
 import {getCollection} from 'astro:content';
 import Layout from './Layout.astro';
+import CodeCopy from '../components/CodeCopy.astro';
 import '../styles/docs.css';
 import inventory from '../data/api-inventory-v1.json';
 import {apiSlug} from '../data/api-group-meta.mjs';
@@ -96,13 +97,5 @@ const apiGroups = inventory.apis.map(api => ({...api, href: href(`/docs/api/${ap
     const link = document.createElement('a'); link.href = `#${heading.id}`; link.textContent = heading.textContent; item.append(link); outlineList?.append(item);
   }
   if (outlineList?.childElementCount) outline.hidden = false;
-  document.querySelectorAll('#docs-content .docs-code-block').forEach(wrapper => {
-    const pre = wrapper.querySelector('pre'), button = wrapper.querySelector('button'); if (!pre || !button) return;
-    button.textContent = text.copy; button.setAttribute('aria-label', text.copy);
-    button.addEventListener('click', async () => {
-      try {await navigator.clipboard.writeText(pre.querySelector('code')?.textContent || pre.textContent || ''); button.textContent = text.copied;}
-      catch {button.textContent = text.copyError;}
-      window.setTimeout(() => {button.textContent = text.copy;}, 1200);
-    });
-  });
 </script>
+<CodeCopy />

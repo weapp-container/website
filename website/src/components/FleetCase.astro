@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DocsCode from './DocsCode.astro';
+import CodeCopy from './CodeCopy.astro';
+import game from '../../qianfan-du.lock.json';
+import {localeFromPath, localizedPath} from '../data/i18n.mjs';
+import '../styles/docs.css';
+
+const locale = localeFromPath(Astro.url.pathname);
+const en = locale === 'en';
+const name = en ? 'Qianfan Du' : '千帆渡';
+const label = en ? 'Mini-game case study' : '小游戏制作案例';
+const description = en
+  ? 'Play a fleet escort game and build a browser version and a Weapp Container pack from the same TypeScript source.'
+  : '试玩海上护航小游戏，学习如何用一套 TypeScript 代码构建 Web 版和 Weapp Container 小游戏包。';
+const steps = [
+  {
+    file: 'departure.ts',
+    title: en ? 'Draw before decoding' : '先画红帆，再载入图集',
+    detail: en ? 'The first frame draws the sun, sails and sea with scene nodes. Each of the two decoded atlases advances the loading indicator by half. A retry keeps the successful image.' : '首帧只用场景节点画出日出、红帆和海面。两张图集各占一半进度，失败时只重新载入缺失的图片。',
+  },
+  {
+    file: 'fleet.ts',
+    title: en ? 'Steer and use a skill together' : '一指领航，另一指护阵',
+    detail: en ? 'The game maps touches to a 360 × 696 scene. A pointer ID keeps steering separate from buttons, and a quick flick gives the flagship a burst of speed.' : '扣除安全区，把触点映射到 360 × 696 的场景。用触点编号区分拖船和点按钮，再用快划的方向决定旗舰向哪里突进。',
+  },
+  {
+    file: 'voyage.ts',
+    title: en ? 'Change a formation or design a wave' : '改队形，设计下一波来船',
+    detail: en ? 'The model advances at a fixed 60 Hz. Edit follow() to change escort positions and spawn() to change arrival patterns. The clock stops during resupply.' : '航行逻辑按固定的 60 Hz 推进。修改 follow() 可以改变护航船的相对位置，修改 spawn() 可以调整来船路线。选择补给时计时停止。',
+  },
+];
+const source = `${game.repository}/tree/${game.revision}/examples/apps/qianfan-du`;
+const files = `${game.repository}/blob/${game.revision}/examples/apps/qianfan-du`;
+const build = `git init weapp-container
+cd weapp-container
+git fetch --depth=1 ${game.repository}.git ${game.revision}
+git switch --detach FETCH_HEAD
+pnpm install --frozen-lockfile
+pnpm demo:fleet`;
+const start = `import { startContainerGame } from '@wevu/pixijs/game'
+import fleet from '../public/assets/fleet.png?inline'
+import ports from '../public/assets/ports.png?inline'
+import { createGame } from './games/fleet'
+
+startContainerGame(createGame, {
+  imageSources: { 'assets/ports.png': ports, 'assets/fleet.png': fleet },
+})`;
+---
+<Layout title={`${name} · ${label} · Weapp Container`} description={description}>
+  <article class="fleet-case section-wrap">
+    <header>
+      <a class="text-link" href={localizedPath('/demo/', locale)}>← {en ? 'Live demo' : '在线体验'}</a>
+      <p class="pb-sec-kicker">{label} · @wevu/pixijs</p>
+      <h1 class="pb-hero-h1">{name}</h1>
+      <p class="intro">{en ? 'Lead a convoy through 100 stops across five seas.' : '带领船队穿过五片海域，逐站解锁一百段航程。'}</p>
+      <div class="links">
+        <a class="button primary" href={game.entry} target="_blank" rel="noopener">{en ? 'Play in new tab' : '单独试玩'} ↗</a>
+        <a class="button secondary" href={source} target="_blank" rel="noreferrer">{en ? 'Source' : '查看源码'} ↗</a>
+        <a class="text-link" href="#build">{en ? 'Build' : '制作容器包'} ↓</a>
+      </div>
+    </header>
+    <aside class="player" aria-label={en ? 'Playable Web version' : 'Web 版试玩'}>
+      <iframe title={en ? 'Qianfan Du — playable game in Chinese' : '千帆渡 · 在线试玩'} src={game.entry} width="360" height="696"></iframe>
+      <p>{en ? 'Browser Canvas · Game controls are in Chinese' : '浏览器 Canvas 试玩 · 非原生容器实测'}</p>
+    </aside>
+    <section class="walkthrough">
+      <h2>{en ? 'How it works' : '从第一帧到第一场护航'}</h2>
+      <p>{en ? 'Press Enter twice in the game or choose the red button on both screens. Tap the central lighthouse to intercept red sails. After the first wave, pick the lower option for two more escorts.' : '点「整备船队」和「扬帆出港」，也可以在游戏内按两次回车。首航点中央灯塔，靠近红帆就会自动交战。第一波结束后，选「增援」守住灯火。'}</p>
+      <p>{en ? 'Your ships send out cyan orbs with gold trails. Red sails fire orange orbs. Raise the shield before impact to block a hit on your fleet. The lighthouse stays exposed.' : '青金光弹来自我方，橙红光弹来自敌方。光弹命中才扣耐久；提前开护阵，船上会显示「挡」。护阵保护船队，不保护灯塔。'}</p>
+      <p>{en ? 'Drag or use WASD to steer. F changes formation, Space shields, Shift dashes and P pauses. Choose supplies with 1 or 2.' : '拖动或用 WASD 领航，F 变阵、空格护阵、Shift 突进、P 暂停，按 1 或 2 选择补给。'}</p>
+      <ol>
+        {steps.map(({file, title, detail}, i) => (
+          <li>
+            <span aria-hidden="true">0{i + 1}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+              <a class="text-link file" href={`${files}/src/games/${file === 'fleet.ts' ? '' : 'fleet/'}${file}`} target="_blank" rel="noreferrer">{file} ↗</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section id="build" class="docs-article">
+      <h2>{en ? 'Build a portable game' : '制作容器包'}</h2>
+      <p>{en ? 'Use Node.js 24.22.2 or later in the 24.x series, pnpm 12.11.2 and Git. Run these commands in a new directory. pnpm installs the pinned @wevu/pixijs prerelease from npm.' : '准备 Node.js 24.22.2 及以上的 24.x 版本、pnpm 12.11.2 和 Git。在新目录执行下列命令，pnpm 会从 npm 安装固定版本的 @wevu/pixijs 预发布包。'}</p>
+      <DocsCode lang="bash" code={build} />
+      <p>{en ? 'Look in ' : '打开 '}<code>artifacts/qianfan-du/</code>{en ? '. Serve web/ over HTTP to play. Open pack/ with the simulator, or import qianfan-du.zip into a host that supports schema v4 mini-games.' : '。通过 HTTP 提供 web/ 即可试玩；模拟器读取 pack/，支持 schema v4 小游戏的宿主可导入 qianfan-du.zip。'}</p>
+      <h3>{en ? 'One game, two entry points' : '一套玩法，两个入口'}</h3>
+      <p>{en ? 'This page uses startWebGame() and same-origin images. The container uses startContainerGame() and inlines the same PNGs. This avoids assuming the host filesystem can open manifest paths.' : '本页通过 startWebGame() 加载同源图片。容器入口使用 startContainerGame()，把同一组 PNG 内联到游戏包，不要求宿主文件系统能读取清单路径。'}</p>
+      <DocsCode lang="ts" code={start} />
+      <p><a href={`${files}/${en ? 'README.en.md' : 'README.md'}#build`}>{en ? 'Run the v4 game pack in the simulator' : '在模拟器中运行 v4 小游戏包'} ↗</a></p>
+    </section>
+  </article>
+  <CodeCopy />
+</Layout>
+<style>
+  .fleet-case {
+    max-width: 1120px; padding-block: 44px 88px; display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 36%);
+    column-gap: clamp(36px, 6vw, 96px); row-gap: 38px; align-items: start;
+  }
+  .fleet-case > * { min-width: 0; }
+  .pb-sec-kicker { margin-top: 32px; }
+  .intro { font-size: 16px; line-height: 1.85; margin-block: 20px 26px; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .links a { min-height: 44px; }
+  .links .text-link { margin-inline: 6px; }
+  .player { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 88px; text-align: center; }
+  iframe {
+    border: none; border-radius: var(--r-xl); display: block; margin-inline: auto;
+    width: min(100%, 380px, calc((100svh - 157px) * 360 / 696)); height: auto;
+    aspect-ratio: 360 / 696; background: var(--code-bg); box-shadow: 0 12px 36px var(--line-strong);
+  }
+  .player p { font-size: 12px; margin-top: 16px; color: var(--muted); }
+  .walkthrough { border-block: 1px solid var(--line); padding-block: 32px 10px; }
+  .walkthrough h2, #build h2 { font-size: 23px; padding: 0; margin: 0; border: none; }
+  .walkthrough > p { margin-block: 14px 6px; }
+  .walkthrough p { line-height: 1.8; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 18px; padding-block: 18px; }
+  li > span { color: var(--accent); font: 15px/1.5 var(--font-mono); }
+  h3 { font-size: 17px; }
+  li p { margin-block: 8px; }
+  .file { font-family: var(--font-mono); }
+  #build { scroll-margin-top: 90px; }
+  @media (max-width: 800px) {
+    .fleet-case { grid-template-columns: 1fr; padding-block: 18px 54px; gap: 20px; }
+    header > a { float: right; }
+    .pb-sec-kicker { margin-top: 0; line-height: 20px; }
+    .intro { margin-block: 10px 14px; font-size: 14px; line-height: 1.5; }
+    .links { gap: 8px; }
+    .links .button { padding-inline: 11px; }
+    .player { grid-column: auto; grid-row: auto; position: static; }
+    iframe { width: min(calc(100% - 28px), 360px, max(230px, calc((100svh - 284px) * 360 / 696))); }
+  }
+  @media (max-height: 640px) and (min-width: 801px) {
+    .fleet-case { padding-top: 22px; }
+    .player { top: 75px; }
+    iframe { width: min(100%, max(200px, calc((100svh - 118px) * 360 / 696))); }
+  }
+</style>

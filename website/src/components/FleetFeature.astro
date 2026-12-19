@@ -1,0 +1,35 @@
+---
+import game from '../../qianfan-du.lock.json';
+import {localeFromPath, localizedPath} from '../data/i18n.mjs';
+
+const locale = localeFromPath(Astro.url.pathname);
+const en = locale === 'en';
+---
+<a class="fleet-feature section-wrap" href={localizedPath('/demo/qianfan-du/', locale)}>
+  <span class="fleet-art" aria-hidden="true"><img src={`${game.entry}assets/ports.png`} alt="" width="456" height="836" loading="lazy" /></span>
+  <div>
+    <p class="pb-sec-kicker">{en ? 'MINI-GAME CASE STUDY' : '小游戏制作案例'}</p>
+    <h2 class="pb-sec-title">{en ? 'Qianfan Du' : '千帆渡'}</h2>
+    <p class="pb-sec-sub">{en ? 'Steer a fleet through five seas. See how the same TypeScript game runs in a browser and in a portable pack.' : '带领船队穿过五片海域，看看同一套 TypeScript 玩法如何生成网页和容器包。'}</p>
+  </div>
+  <span class="text-link">{en ? 'Play and explore the code' : '试玩并查看制作过程'} <span aria-hidden="true">→</span></span>
+</a>
+<style>
+  .fleet-feature {
+    display: grid; grid-template-columns: minmax(182px, 25%) minmax(0, 1fr) auto;
+    align-items: center; gap: clamp(20px, 3vw, 46px); margin-top: 32px; padding-right: 32px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl);
+    transition: border-color var(--dur-switch) var(--ease);
+  }
+  .fleet-feature:hover { border-color: var(--accent); }
+  .fleet-feature:hover .text-link { text-decoration: underline; text-underline-offset: 4px; }
+  .fleet-art { position: relative; overflow: hidden; min-height: 194px; align-self: stretch; border-radius: var(--r-xl) 0 0 var(--r-xl); }
+  .fleet-art img { position: absolute; right: 0; width: 145%; max-width: none; height: 100%; object-fit: cover; object-position: right 56%; }
+  .fleet-feature > div { padding-block: 24px; }
+  @media (max-width: 767px) {
+    .fleet-feature { grid-template-columns: 1fr; gap: 0; padding: 0; }
+    .fleet-art { min-height: 156px; border-radius: var(--r-xl) var(--r-xl) 0 0; }
+    .fleet-feature > div { padding: 20px 22px 12px; }
+    .fleet-feature .text-link { padding: 0 22px 22px; }
+  }
+</style>

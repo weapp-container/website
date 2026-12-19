@@ -13,6 +13,12 @@
 /demo/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
+/demo/qianfan-du/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/games/qianfan-du/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
 /guide/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
