@@ -84,7 +84,7 @@ startContainerGame(createGame, {
     </section>
     <section id="build" class="docs-article">
       <h2>{en ? 'Build a portable game' : '制作容器包'}</h2>
-      <p>{en ? 'Use Node.js 24.22.2 (24.x), pnpm 12.11.2 and Git. The first build fetches a pinned graphics library from GitHub. Run these commands from a new directory.' : '准备 Node.js 24.22.2（24.x）、pnpm 12.11.2 和 Git。在新目录执行下列命令，首次构建会从 GitHub 拉取固定版本的图形库。'}</p>
+      <p>{en ? 'Use Node.js 24.22.2 or later in the 24.x series, pnpm 12.11.2 and Git. Run these commands in a new directory. pnpm installs the pinned @wevu/pixijs prerelease from npm.' : '准备 Node.js 24.22.2 及以上的 24.x 版本、pnpm 12.11.2 和 Git。在新目录执行下列命令，pnpm 会从 npm 安装固定版本的 @wevu/pixijs 预发布包。'}</p>
       <DocsCode lang="bash" code={build} />
       <p>{en ? 'Look in ' : '打开 '}<code>artifacts/qianfan-du/</code>{en ? '. Serve web/ over HTTP to play. Open pack/ with the simulator, or import qianfan-du.zip into a host that supports schema v4 mini-games.' : '。通过 HTTP 提供 web/ 即可试玩；模拟器读取 pack/，支持 schema v4 小游戏的宿主可导入 qianfan-du.zip。'}</p>
       <h3>{en ? 'One game, two entry points' : '一套玩法，两个入口'}</h3>
